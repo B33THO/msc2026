@@ -1,0 +1,292 @@
+================================================================================
+APUNTES DEL PROYECTO - STORED PROCEDURES
+Maestria en Sistemas Computacionales / Bases de Datos
+================================================================================
+Inicio: 2026-09-08
+Autor: BEETHO
+
+
+--------------------------------------------------------------------------------
+1. DESCRIPCION DEL PROYECTO
+--------------------------------------------------------------------------------
+"SQL Sandbox": presentacion interactiva para exponer procedimientos almacenados
+y transacciones de MySQL. En vez de diapositivas, es una aplicacion web donde se
+arrastran bloques de SQL a un editor, se verifica la sintaxis, se ejecuta el
+script y se ven ANIMADOS los cambios en las tablas.
+
+Objetivo pedagogico central: hacer visible algo normalmente invisible, que sin
+transaccion un fallo a la mitad de una operacion deja la base en estado
+inconsistente. El ROLLBACK se anima como un rebobinado fila por fila.
+
+Estructura: 7 niveles guiados con reto y validacion, mas un sandbox libre.
+
+Entregable: sitio estatico, se abre con doble clic en index.html.
+
+
+--------------------------------------------------------------------------------
+2. REQUISITOS / ENTREGABLES
+--------------------------------------------------------------------------------
+[x] Motor SQL real (no animaciones pregrabadas)
+[x] Arrastrar y soltar bloques con huecos rellenables
+[x] Verificacion de sintaxis con mensajes en espanol y numero de linea
+[x] Animaciones de INSERT / UPDATE / DELETE / ROLLBACK
+[x] 7 niveles con validacion de objetivos + sandbox
+[x] Controles de velocidad y modo paso a paso (para narrar en clase)
+[x] Funciona sin servidor ni instalacion (protocolo file://)
+[ ] Recorrido completo probado en el navegador   <-- PENDIENTE
+[ ] Ensayo cronometrado de la exposicion         <-- PENDIENTE
+
+Fuera de alcance (decision tomada): ACID teorico, niveles de aislamiento y
+concurrencia entre sesiones. Se valoro agregarlos; aislamiento real habria casi
+duplicado el proyecto porque exige motor multisesion con versiones de fila.
+
+
+--------------------------------------------------------------------------------
+3. ENTORNO Y HERRAMIENTAS
+--------------------------------------------------------------------------------
+- Motor de BD      : NINGUNO. MySQL se SIMULA en JavaScript.
+                     El subconjunto soportado se documenta en la seccion 6.
+- Lenguajes        : HTML5, CSS3, JavaScript ES6 (generadores)
+- Dependencias     : ninguna. Sin librerias, sin npm, sin build.
+- Ejecucion        : doble clic en index.html (funciona en file://)
+                     Por eso se usan <script> clasicos y NO modulos ES:
+                     los modulos fallan por CORS al abrir con file://
+- Navegador        : cualquiera moderno (Chrome, Edge, Firefox)
+- Pruebas          : Node.js, ejecutando el motor fuera del navegador
+
+Estructura de archivos:
+
+  index.html              layout: cabecera + 3 columnas + barra de reto
+  css/base.css            variables de color, reset, tema oscuro
+  css/layout.css          rejilla de 3 columnas
+  css/components.css      botones, bloques, editor, tablas, consola
+  css/animations.css      keyframes de las animaciones
+  css/theory.css          pantalla de teoria y sus diagramas
+  js/data/schema.js       tablas y datos semilla
+  js/data/blocks.js       catalogo de bloques arrastrables
+  js/data/levels.js       los 7 niveles y sus objetivos
+  js/data/theory.js       contenido de las pantallas de teoria
+  js/engine/lexer.js      tokenizador
+  js/engine/parser.js     descenso recursivo -> AST
+  js/engine/database.js   tablas en memoria, undo log, savepoints
+  js/engine/interpreter.js  generador de eventos
+  js/ui/console.js        consola de salida
+  js/ui/tables.js         render y animacion de tablas
+  js/ui/editor.js         script como lista de bloques
+  js/ui/dragdrop.js       arrastre y reordenamiento
+  js/ui/theory.js         pantalla de teoria a pantalla completa
+  js/ui/levels.js         progresion y validacion
+  js/app.js               cableado y bucle de ejecucion
+
+TAMANO DE LETRA (util el dia de la exposicion):
+  Todo el texto se escala desde UNA sola variable, en css/base.css:
+
+      --escala: 1.15;      /* 1 = tamano original */
+
+  Si en el proyector se ve chico, subela a 1.25 o 1.3 y recarga. Si algo se
+  desborda, bajala. Ningun otro archivo declara font-size en pixeles: todos
+  usan los tokens --fs-1 .. --fs-9, que derivan de esa variable.
+  En pantallas de menos de 760px de alto la escala baja sola a 1.06.
+
+Flujo de la exposicion:
+  Al entrar a cada nivel se abre SOLA la pantalla de teoria (solo la primera
+  vez que se visita ese nivel). Se cierra con "Ir al ejercicio" y se reabre
+  con el boton Teoria o la tecla T. La del nivel 1 hace de portada y presenta
+  el recorrido completo.
+
+
+--------------------------------------------------------------------------------
+4. MODELO DE DATOS
+--------------------------------------------------------------------------------
+Escenario: una tienda. Elegido porque registrar una venta obliga a tocar DOS
+tablas, que es justo lo que hace interesantes a las transacciones.
+
+Tablas:
+
+  Productos  (producto_id INT PK, nombre VARCHAR(40), precio DECIMAL(10,2))
+             catalogo, 5 filas fijas
+
+  Inventario (producto_id INT PK, stock INT)
+             mutable, es la que se descuenta en cada venta
+
+  Pedidos    (pedido_id INT PK autoincremental, producto_id INT,
+              cantidad INT, total DECIMAL(10,2), estado VARCHAR(20))
+             crece con cada venta
+
+Relaciones:
+  Inventario.producto_id -> Productos.producto_id   (1 a 1)
+  Pedidos.producto_id    -> Productos.producto_id   (N a 1)
+
+Datos semilla relevantes:
+  producto 1 (Teclado, $1250) stock 10   <- usado en las ventas validas
+  producto 3 (Monitor, $3200) stock  4   <- usado en el nivel del OUT
+  producto 5 (Webcam,  $1100) stock  2   <- usado para provocar el desastre
+
+La operacion nucleo, "registrar una venta", es:
+    UPDATE Inventario SET stock = stock - N    (descontar)
+    INSERT INTO Pedidos ...                    (registrar)
+Si falla entre las dos, queda stock descontado sin pedido que lo justifique.
+
+
+--------------------------------------------------------------------------------
+5. STORED PROCEDURES DEL MATERIAL
+--------------------------------------------------------------------------------
+Los procedimientos no estan escritos en el codigo: los construye el estudiante
+arrastrando bloques. Estos son los que cada nivel pide armar.
+
+--- SP 1: VerInventario (nivel 2) ---
+  Proposito  : el ejemplo minimo, para presentar DELIMITER / CREATE / CALL
+  Parametros : ninguno
+  Cuerpo     : SELECT * FROM Inventario;
+  Notas      : sirve para mostrar por que existe DELIMITER. Sin el, el cliente
+               corta la sentencia en el primer ";" del cuerpo y el CREATE queda
+               incompleto. Vale la pena provocar el error en vivo.
+
+--- SP 2: RegistrarVenta (nivel 3) ---
+  Proposito  : venta completa, sin proteccion transaccional
+  Parametros : IN p_producto INT, IN p_cantidad INT
+  Cuerpo     : DECLARE v_total DECIMAL DEFAULT 0;
+               SELECT precio INTO v_total FROM Productos WHERE ...;
+               SET v_total = v_total * p_cantidad;
+               UPDATE Inventario SET stock = stock - p_cantidad WHERE ...;
+               INSERT INTO Pedidos (...) VALUES (...);
+  Notas      : una sola llamada modifica dos tablas. Ese es el gancho del
+               nivel 5. Con CALL RegistrarVenta(1, 2) el stock baja de 10 a 8
+               y el pedido queda en 2500.
+
+--- SP 3: ConsultarStock (nivel 4) ---
+  Proposito  : ensenar el parametro de salida
+  Parametros : IN p_producto INT, OUT p_stock INT
+  Cuerpo     : SELECT stock INTO p_stock FROM Inventario WHERE ...;
+  Retorna    : escribe en la variable de sesion que se le pase
+  Notas      : CALL ConsultarStock(3, @resultado) deja @resultado = 4. La idea
+               a subrayar: el valor sobrevive al final del procedimiento porque
+               vive en la sesion del cliente, no en el procedimiento.
+
+--- SP 4: VentaRiesgosa (nivel 5) ---
+  Proposito  : PROVOCAR el estado inconsistente. Es el nivel gancho.
+  Parametros : IN p_producto INT, IN p_cantidad INT
+  Cuerpo     : descuenta primero, valida despues, y solo inserta si la
+               validacion pasa. Sin transaccion.
+  Notas      : CALL VentaRiesgosa(5, 50) deja stock en -48 y NINGUN pedido.
+               El panel marca las tablas en rojo. Aqui conviene detenerse y
+               preguntarle al grupo como se arregla.
+
+--- SP 5: VentaSegura (nivel 6) ---
+  Proposito  : la misma operacion, ahora atomica
+  Parametros : IN p_producto INT, IN p_cantidad INT
+  Cuerpo     : DECLARE v_stock INT DEFAULT 0;
+               START TRANSACTION;
+               UPDATE ...;  INSERT ...;
+               SELECT stock INTO v_stock FROM Inventario WHERE ...;
+               IF v_stock < 0 THEN ROLLBACK; ELSE COMMIT; END IF;
+  Notas      : con los mismos argumentos (5, 50) la base queda intacta. Aqui
+               ocurre el rebobinado animado, que es el momento visual fuerte
+               de toda la exposicion. Conviene ponerlo en velocidad 1x.
+
+--- Nivel 7: SAVEPOINT (sin procedimiento, script suelto) ---
+  Proposito  : rollback parcial
+  Script     : START TRANSACTION;
+               UPDATE / INSERT de la linea valida (producto 1);
+               SAVEPOINT linea1;
+               UPDATE / INSERT de la linea invalida (producto 5);
+               ROLLBACK TO SAVEPOINT linea1;
+               COMMIT;
+  Notas      : la diferencia clave frente al nivel 6: ROLLBACK a secas borraria
+               tambien la linea valida. El savepoint deja sobrevivir lo bueno.
+
+
+--------------------------------------------------------------------------------
+6. CONCEPTOS Y NOTAS DE CLASE
+--------------------------------------------------------------------------------
+DELIMITER
+  No es una sentencia de SQL sino una directiva del cliente (mysql CLI).
+  Cambia que secuencia termina una sentencia. Se necesita porque el cuerpo de
+  un procedimiento contiene ";" y sin cambiarlo el CREATE se corta a la mitad.
+  Se abre con DELIMITER // y se restaura con DELIMITER ; al terminar.
+
+AUTOCOMMIT
+  Fuera de una transaccion, cada sentencia se confirma sola y es definitiva.
+  Por eso en el nivel 5 el ROLLBACK no rescata nada: ya no hay nada pendiente.
+  Este contraste es el corazon del material.
+
+ATOMICIDAD
+  Una transaccion ocurre completa o no ocurre. START TRANSACTION deja los
+  cambios pendientes; COMMIT los vuelve permanentes; ROLLBACK los deshace.
+
+SAVEPOINT
+  Marca dentro de una transaccion. ROLLBACK TO SAVEPOINT deshace solo lo
+  posterior a la marca y conserva lo anterior, que sigue pendiente de COMMIT.
+
+Subconjunto de MySQL que soporta el simulador:
+  DELIMITER, CREATE PROCEDURE (IN/OUT/INOUT), CALL, BEGIN...END,
+  DECLARE, SET (locales y @sesion),
+  SELECT [INTO] ... FROM ... WHERE, INSERT, UPDATE, DELETE,
+  IF / ELSEIF / ELSE / END IF,
+  START TRANSACTION, COMMIT, ROLLBACK, SAVEPOINT, ROLLBACK TO SAVEPOINT,
+  aritmetica, comparaciones, AND/OR/NOT, IS NULL, COUNT(*), SUM().
+
+Decision de diseno que conviene poder explicar si preguntan:
+  Las transacciones se implementan con UNDO LOG, no copiando el estado. Cada
+  mutacion apila su operacion inversa; ROLLBACK desapila y las aplica al reves.
+  De ahi salen gratis dos cosas: SAVEPOINT (una marca de posicion en el log) y
+  el rebobinado animado fila por fila.
+
+Otra decision: el interprete NO toca el DOM. Es un generador que emite eventos
+y la interfaz decide como animarlos. Por eso funcionan el control de velocidad
+y el modo paso a paso sin tocar el motor.
+
+
+--------------------------------------------------------------------------------
+7. PROBLEMAS Y SOLUCIONES
+--------------------------------------------------------------------------------
+Fecha      | Problema                    | Causa                | Solucion
+-----------+-----------------------------+----------------------+------------------
+2026-09-08 | Modulos ES no cargan con    | CORS bloquea import  | <script> clasicos
+           | doble clic en el HTML       | en file://           | y espacio global
+           |                             |                      | window.SQLSim
+2026-09-08 | Al reordenar filas del DOM  | mover un nodo        | reconciliacion por
+           | se reiniciaban animaciones  | reinicia su CSS      | identidad: solo se
+           |                             | animation            | mueve lo necesario
+           |                             |                      | (WeakMap fila -> tr)
+
+
+--------------------------------------------------------------------------------
+8. PENDIENTES / DUDAS
+--------------------------------------------------------------------------------
+[ ] Abrir index.html y recorrer los 7 niveles arrastrando bloques
+[ ] Revisar que se lea bien en el proyector (1280x720)
+[ ] Cronometrar la exposicion completa en velocidad 2x
+[ ] Decidir si conviene practicar el error de DELIMITER en vivo (nivel 2)
+
+
+--------------------------------------------------------------------------------
+9. BITACORA
+--------------------------------------------------------------------------------
+2026-09-08 - Se crea el archivo de apuntes. Proyecto por definir.
+2026-09-08 - Definido el proyecto: simulador interactivo con niveles.
+             Descartado agregar ACID/aislamiento por costo.
+2026-09-08 - Construido completo: motor, interfaz, animaciones y 7 niveles.
+2026-09-08 - Layout reorganizado a 4 columnas: la consola tiene la suya.
+2026-09-08 - Fidelidad con MySQL: recrear un procedimiento existente ahora da
+             error 1304 en vez de reemplazarlo en silencio. Agregado el bloque
+             DROP PROCEDURE IF EXISTS y precargado en los niveles 3 a 6.
+             Corregida la sangria: solo BEGIN abre nivel, no CREATE PROCEDURE.
+2026-09-08 - Agregadas las pantallas de teoria (una por nivel, con prosa,
+             diagrama, ejemplo comentado y errores comunes).
+             Pruebas automatizadas en Node, todas en verde:
+               59 casos del motor (transacciones, savepoints, SP, errores)
+               92 casos de niveles (resolubles, objetivos, sangria, teoria)
+               41 casos de cableado (HTML/CSS/JS coherentes)
+             Falta la prueba manual en navegador.
+
+
+--------------------------------------------------------------------------------
+10. REFERENCIAS
+--------------------------------------------------------------------------------
+- MySQL 8.0 Reference Manual, 15.3 "Transactional and Locking Statements"
+  https://dev.mysql.com/doc/refman/8.0/en/sql-transactional-statements.html
+- MySQL 8.0 Reference Manual, 15.1.17 "CREATE PROCEDURE"
+  https://dev.mysql.com/doc/refman/8.0/en/create-procedure.html
+- MySQL 8.0 Reference Manual, 15.3.4 "SAVEPOINT y ROLLBACK TO SAVEPOINT"
+  https://dev.mysql.com/doc/refman/8.0/en/savepoint.html
