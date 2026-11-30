@@ -1,0 +1,16 @@
+TEMPORAL - borrar cuando se retome el trabajo
+
+Estado (30/11/2026): entrevista de la sesión 3 capturada hasta el bloque 2 (turno T49).
+Siguiente: bloque 3 (venta y cobro) de la guía de la sesión 3.
+
+1. git pull en msc2026 (y en optibyte si se va a revisar código).
+2. Abrir Claude Code en msc2026 y decirle:
+
+Lee msc_ing_software/Actividad 7/01_entrevista_reconstruida.md y sigue con el
+bloque 3 de la guía de la sesión 3 (clase 28 nov 2026/Archivos previos  ya
+trabajados/Guia_de_entrevista_Optica_piloto.md). Pásame las preguntas por
+bloques, yo las respondo de memoria; anótalas como fuente M y separa mis
+decisiones de lo que dijo la óptica. Lo que no se respondió va a "Preguntas
+para la próxima entrevista".
+
+Nota: para correr optibyte hace falta .env.local (no está en git; partir de .env.example).
