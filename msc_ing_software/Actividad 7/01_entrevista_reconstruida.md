@@ -152,6 +152,110 @@ Las respuestas no se anotaron en la guía el día de la reunión. Las da el anal
 - **No queda claro al 100 %.** El modelo de precios de la piloto es informal. El sistema debe ser **flexible**: servir a ópticas más organizadas (precios fijos o por reglas) sin obligar a la piloto a dejar de negociar. Se registra como brecha.
 - **Decisión del analista (T49):** dar descuentos y cambiar precios son **permisos configurables**. El dueño puede autorizar a un empleado si lo desea.
 
+### Bloque 3 · Venta y cobro
+
+| Turno | Analista | Óptica | Fuente |
+|-------|----------|--------|--------|
+| T50 | ¿Necesitan saber quién hizo cada venta? ¿Pagan comisiones? | En la piloto, el dueño (que es el optometrista) hace las consultas y las ventas. Las recepcionistas reciben el dinero y entregan los lentes; el dueño también lo hace. Lo de las comisiones no se respondió. | M |
+| T51 | ¿Qué formas de pago aceptan hoy? | Efectivo, tarjeta y transferencia. | M |
+| T52 | ¿Cuántas veces al día cortan caja y quién lo hace? | Una vez al día. Lo hace el dueño: cuenta el dinero y lo compara con lo registrado en el Excel. | M |
+| — | ¿El paciente firma un presupuesto antes de la venta? ¿Qué dice y quién lo guarda? | No se respondió → próxima entrevista. | G #8 |
+| — | ¿Qué movimientos de efectivo hacen además de cobrar (retiros del dueño, gastos menores, pagos al laboratorio)? | No se respondió → próxima entrevista. | G, bloque 3 |
+
+**Notas del analista sobre este bloque**
+
+- **T50 · Funciones distintas en una venta.** Vender, cobrar y entregar son tres acciones que pueden hacer personas distintas: en la piloto, el dueño vende y las recepcionistas o el dueño cobran y entregan. Conviene registrar quién hace cada acción, aunque la piloto no pague comisiones.
+- **T51 · Formas de pago.** Coinciden con las tres previstas en la guía. El saldo a favor no se mencionó; sigue siendo un supuesto.
+- **T52 · Corte de caja.** Hoy se hace contra un Excel, así que el sistema reemplaza ese registro. Un solo corte diario, hecho por el dueño.
+
+### Bloque 4 · Laboratorio
+
+| Turno | Analista | Óptica | Fuente |
+|-------|----------|--------|--------|
+| T53 | ¿Aceptan hacer lentes en un armazón que trae el paciente? ¿Qué pasa si se rompe al montar? | Sí aceptan. Qué pasa si se rompe no se preguntó. | M |
+| T54 | ¿Trabajan con más de un laboratorio? ¿Cuántos días de crédito les dan? | Por el momento trabajan con uno solo. Los días de crédito no se respondieron. | M |
+| T55 | ¿Cómo envían hoy el pedido al laboratorio? | Anotan los datos necesarios en un block de recetas y eso es lo que envían. | M |
+| — | Cuando el laboratorio acepta una devolución, ¿emite nota de crédito? ¿A una compra específica o al saldo general? ¿Vale para lentes defectuosos? | No se respondió → próxima entrevista. | G #7 |
+| — | ¿Qué garantía dan al paciente (plazo y qué cubre)? ¿El laboratorio la cubre o la cobra? | No se respondió → próxima entrevista. | G #16 |
+| — | Si el paciente no se adapta (por ejemplo, al progresivo), ¿qué hacen? ¿Se cobra la diferencia? | No se respondió → próxima entrevista. | G, bloque 4 |
+
+**Notas del analista sobre este bloque**
+
+- **Decisión del analista (T54):** aunque la piloto trabaja hoy con un solo laboratorio, el sistema debe administrar **uno o más laboratorios**.
+- **T53 · Armazón del paciente.** El pedido al laboratorio debe poder llevar un armazón que no es de la óptica (sin inventario ni costo). Falta definir la responsabilidad si se rompe.
+- **T55 · Pedido en papel.** El block de recetas es el formato actual del pedido. Conviene pedir una hoja de ejemplo para que lo que imprima el sistema contenga los mismos datos. No se sabe si junto con la hoja envían armazones físicos de su inventario.
+
+### Bloque 5 · Pacientes y privacidad
+
+| Turno | Analista | Óptica | Fuente |
+|-------|----------|--------|--------|
+| T56 | ¿Tienen aviso de privacidad? ¿Cómo lo firma hoy el paciente? | Actualmente no tienen aviso de privacidad. | M |
+| T57 | ¿Qué mensajes envían hoy por WhatsApp y en qué momento? | Avisan cuando los lentes están listos y mandan recordatorios de citas y de pagos pendientes. | M |
+| — | ¿Ya numeran sus expedientes? ¿Quieren conservar esos números al pasar al sistema? | Pendiente → próxima entrevista. | G #10 |
+| — | ¿Cuántos pacientes tienen en Excel, por sucursal? ¿Qué datos quieren pasar al sistema? | Pendiente → próxima entrevista. | G, bloque 5 |
+| — | ¿Cada cuánto recomiendan revisión? ¿A los cuántos días de saldo pendiente avisan? | Pendiente → próxima entrevista. | G, bloque 5 |
+
+**Notas del analista sobre este bloque**
+
+- **T56 · Sin aviso de privacidad.** Es una brecha: la óptica guarda datos de salud (datos sensibles) y hoy no recaba consentimiento. La guía supone que sin consentimiento registrado no se abre una consulta; hay que acordar con la óptica cómo se obtendrá ese consentimiento y quién redacta el aviso.
+- **T57 · Avisos.** Hay tres tipos de mensaje: lentes listos, recordatorio de cita y recordatorio de pago pendiente. Son la base de las plantillas. Falta saber los plazos de los recordatorios (pregunta pendiente).
+
+### Supuestos por confirmar
+
+| Turno | Supuesto que se leyó | Óptica | Fuente |
+|-------|----------------------|--------|--------|
+| T58 | Se atiende a pacientes que llegan sin cita. | Sí. | M |
+| T59 | Cada sucursal maneja sus propios pacientes; no se comparten. | Sí, en la piloto. | M |
+| T60 | La consulta tiene costo y se bonifica si el paciente compra lentes. | En la piloto, la consulta no se cobra si el paciente compra los lentes. | M |
+| T61 | Recepción no ve el expediente clínico. | Correcto. | M |
+| T62 | Una caja por sucursal, con fondo inicial; un recibo sólo se cancela antes del corte. | Sí, una caja por sucursal. Lo de cancelar el recibo no se confirmó. | M |
+| T63 | Cada modelo + color de armazón es un producto distinto. | Sí, pero también influye el material. | M |
+| T64 | Los ajustes y conteos de inventario sólo los hace el dueño o a quien se los asigne. | Hoy no llevan inventario como tal: con una inspección física se dan cuenta de qué falta. | M |
+| T65 | Los avisos se envían por WhatsApp con un clic, no en automático. | Sí. | M |
+| — | No hay anticipo mínimo; el pedido se envía con cualquier anticipo. | Pendiente → próxima entrevista. | G |
+| — | Se pueden entregar lentes con saldo pendiente, registrando quién autorizó. | Pendiente → próxima entrevista. | G |
+| — | No se vende sin existencia, salvo el inventario actual identificado con etiquetas. | Pendiente → próxima entrevista. | G |
+| — | Para cambiar una venta se cancela la partida y se agrega otra. | Pendiente → próxima entrevista. | G |
+| — | Recepción registra devoluciones; sólo el dueño une pacientes duplicados. | Pendiente → próxima entrevista. | G |
+
+**Notas del analista sobre los supuestos**
+
+- **Decisión del analista (T59):** compartir pacientes entre sucursales de la misma óptica será **configurable**. La piloto no lo necesita, pero otras ópticas sí: un paciente registrado en una sucursal podrá atenderse en otra.
+- **Decisión del analista (T60):** el cobro de la consulta y su bonificación al comprar lentes son **configurables por óptica**. La piloto bonifica el total de la consulta cuando el paciente compra los lentes.
+- **T62 · Cancelación de recibos.** El analista debe definir la regla (¿sólo antes del corte?, ¿con quién autoriza?) y luego validarla con la óptica.
+- **T63 · Armazones.** La variante de producto depende de modelo, color y material. El analista pedirá varios ejemplos concretos de armazones para definir la regla.
+- **T64 · Inventario.** Es una brecha: el control de inventario sería un proceso nuevo para la piloto, no la digitalización de uno existente. Los supuestos de existencias (vender sin existencia, ajustes, conteos) deben revisarse con eso en mente.
+- **Cambios a una venta (supuesto pendiente).** Aparte de lo que diga la óptica, el analista debe definir cómo se modifica una venta dentro de la aplicación.
+
+### Recorrido del prototipo
+
+| Turno | Paso del prototipo | Resultado | Fuente |
+|-------|--------------------|-----------|--------|
+| T66 | **Paciente:** alta completa y aviso de posible duplicado | Se recorrió; la óptica lo aprobó sin cambios. | M |
+| T67 | **Venta:** precios, descuento con motivo y anticipo | Se recorrió; la óptica lo aprobó sin cambios. | M |
+| T68 | **Liquidación:** abono con recibo foliado y corte de caja | Se recorrió; la óptica lo aprobó sin cambios. | M |
+| — | **Receta:** formato impreso para el laboratorio | Se vio; hay que revisarlo otra vez con el cliente. | M |
+| — | **Pedido:** elegir laboratorio, notas y envío | Se vio; hay que revisarlo otra vez con el cliente. | M |
+| — | **Recepción del pedido:** costo del ticket y aviso de "lentes listos" | Se vio; hay que revisarlo otra vez con el cliente. | M |
+| — | **Cita:** agendar con optometrista y sucursal; paciente nuevo sólo con nombre y teléfono | No se recorrió. | M |
+| — | **Consulta:** historia clínica y graduación final | No se recorrió. | M |
+| — | **Entrega:** entrega con saldo y quién la autoriza | No se recorrió. | M |
+
+**Notas del analista sobre el prototipo**
+
+- **T67 vs. T47–T49.** La venta del prototipo se aprobó con "descuento con motivo", lo que es compatible con el esquema costo + precio de venta + descuento que se propondrá (pregunta #6).
+- **Receta, pedido y recepción** dependen de preguntas abiertas (#2, #17 y la hoja del block de recetas). Conviene llevar esas respuestas antes de volver a revisarlos.
+
+### Preguntas para el contador
+
+No se han consultado. Se resuelven por llamada o correo, fuera de la entrevista con la óptica.
+
+| # | Pregunta | Estado | Fuente |
+|---|----------|--------|--------|
+| C1 | ¿Qué tasa de IVA aplica a cada concepto: armazones, micas, tratamientos, accesorios, consulta y reparaciones? | Pendiente | G #4 |
+| C2 | ¿Qué datos necesita del ticket para facturar? | Pendiente | G |
+| C3 | ¿Qué reporte le sirve cada mes (ventas, cobros, compras) y en qué formato? | Pendiente | G |
+
 ---
 
 ## Preguntas para la próxima entrevista
@@ -167,6 +271,29 @@ Se acumulan aquí conforme avanza la captura de la sesión 3.
 | 5 | ¿Cada sucursal tiene precios distintos o son iguales? | G, bloque 2 |
 | 6 | Proponer el esquema “costo + precio de venta + descuento con motivo” y validar si le funciona. ¿Le gustaría tener precios de lista fijos y negociar sólo con descuento? | T47–T49 |
 | 7 | Confirmar que tanto el optometrista que hizo una consulta como el dueño puedan corregirla. | Nota del bloque 1 |
+| 8 | ¿El paciente firma un presupuesto antes de la venta? ¿Qué dice y quién lo guarda? Pedir una nota y un recibo actuales. | G #8 |
+| 9 | ¿Pagan comisiones a quien vende? ¿Cómo se calculan? | T50, G #14 |
+| 10 | Además de cobrar, ¿qué movimientos de efectivo hacen: retiros del dueño, gastos menores, pagos al laboratorio? | G, bloque 3 |
+| 11 | ¿Aceptan saldo a favor del paciente (anticipos o devoluciones que quedan para otra compra)? | T51 |
+| 12 | Si el armazón que trae el paciente se rompe al montar los lentes, ¿quién responde? ¿Se le avisa antes o firma algo? | T53, G #6 |
+| 13 | Cuando el laboratorio acepta una devolución, ¿emite nota de crédito? ¿La aplica a una compra específica o al saldo general? ¿Vale también para lentes defectuosos? Pedir un ticket o factura reciente del laboratorio. | G #7 |
+| 14 | ¿Qué garantía dan al paciente (plazo y qué cubre)? ¿El laboratorio la cubre o la cobra? | G #16 |
+| 15 | Si el paciente no se adapta (por ejemplo, al progresivo), ¿qué hacen? ¿Se cobra la diferencia? | G, bloque 4 |
+| 16 | ¿Cuántos días de crédito les da el laboratorio? | T54 |
+| 17 | Al mandar el pedido, ¿envían al laboratorio armazones físicos de su inventario o el laboratorio los pone? Pedir una hoja del block de recetas como ejemplo. | T55 |
+| 18 | ¿Ya numeran sus expedientes? ¿Quieren conservar esos números al pasar al sistema? | G #10 |
+| 19 | ¿Cuántos pacientes tienen en Excel en cada sucursal? ¿Qué datos quieren pasar al sistema? | G, bloque 5 |
+| 20 | ¿Cada cuánto recomiendan revisión? ¿A los cuántos días de saldo pendiente avisan? | G, bloque 5 |
+| 21 | Como hoy no tienen aviso de privacidad: ¿quién lo redactará y cómo prefieren que el paciente lo acepte (firma en papel o en pantalla)? | T56, G #12 |
+| 22 | ¿Hay un anticipo mínimo para mandar el pedido al laboratorio, o se envía con cualquier anticipo? | Supuesto |
+| 23 | ¿Se entregan lentes con saldo pendiente? ¿Quién lo autoriza? | Supuesto |
+| 24 | ¿Venden armazones que no tienen en existencia (por pedido)? | Supuesto, T64 |
+| 25 | Cuando el paciente cambia algo de una venta ya hecha (otro armazón, otro tratamiento), ¿qué hacen hoy? | Supuesto |
+| 26 | ¿Quién registra las devoluciones? ¿Quién puede unir pacientes duplicados? | Supuesto |
+| 27 | Pedir varios ejemplos de armazones (modelo, color, material y precio) para definir qué es un producto distinto. | T63 |
+| 28 | Volver a revisar en el prototipo la receta impresa, el pedido al laboratorio y la recepción del pedido. | Prototipo |
+| 29 | Recorrer en el prototipo los pasos que faltaron: cita, consulta y entrega. | Prototipo |
+| 30 | Pedir los datos de contacto del contador (para C1–C3). | G, cierre |
 
 ---
 
@@ -174,7 +301,7 @@ Se acumulan aquí conforme avanza la captura de la sesión 3.
 
 | Turno | Pregunta | Respuesta | Fuente |
 |-------|----------|-----------|--------|
-| — | Bloques 3 a 5, supuestos, prototipo y contador | En captura; siguiente: bloque 3 (venta y cobro) | G |
+| — | Captura de la sesión 3 terminada (T40–T68) | Lo que quedó sin respuesta está en "Preguntas para la próxima entrevista" (#1–#30) y en "Preguntas para el contador" (C1–C3) | G |
 
 ---
 
