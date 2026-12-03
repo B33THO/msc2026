@@ -531,6 +531,9 @@ Jerarquía **Épica → Feature → User Story**. Cada nivel lleva criterios de 
 - **US-03 Unir pacientes duplicados** — Como dueño, quiero unir dos registros del mismo paciente, para tener un solo expediente. `RS-RF-05` `Bloqueada-CLAR` `CLAR-26`
   - Dado dos pacientes duplicados, cuando el dueño los une, entonces consultas, ventas y pagos quedan en el paciente resultante.
   - Dado un usuario sin permiso, cuando intenta unir pacientes, entonces el sistema lo impide.
+- **US-35 Compartir pacientes entre sucursales** — Como dueño, quiero decidir si mis sucursales comparten pacientes, para atender en cualquiera a quien ya está registrado. `RS-RF-04` `T23` `T59` `DA-06` `CLAR-45`
+  - Dado que la óptica no comparte pacientes, cuando recepción busca un paciente de otra sucursal, entonces no aparece en los resultados.
+  - Dado que el dueño activa compartir pacientes, cuando recepción busca un paciente de otra sucursal, entonces lo encuentra y puede atenderlo.
 
 **FT01.2 Consentimiento** — *Criterios:* cada paciente tiene registrada su aceptación del aviso vigente. `RU-02` `Bloqueada-CLAR` `CLAR-21`
 
@@ -600,6 +603,9 @@ Jerarquía **Épica → Feature → User Story**. Cada nivel lleva criterios de 
 - **US-14 Aplicar descuento** — Como vendedor con permiso, quiero aplicar un descuento con motivo, para negociar sin perder el precio de lista. `RS-RF-26` `T49` `T67` `DA-04`
   - Dado un usuario con permiso, cuando aplica un descuento, entonces el sistema pide motivo y conserva el precio de lista.
   - Dado un usuario sin permiso, cuando intenta cambiar el precio, entonces el sistema lo impide.
+- **US-36 Cambiar una partida de la venta** — Como recepcionista, quiero cambiar un producto de una venta ya registrada, para atender el cambio que pide el paciente sin perder lo que se vendió. `RS-RF-28` `Bloqueada-CLAR` `CLAR-25`
+  - Dado una venta registrada, cuando cambio una partida con motivo, entonces la partida original queda cancelada con motivo y usuario, y la nueva se agrega.
+  - Dado el cambio, cuando consulto la venta, entonces el total y el saldo se recalculan.
 
 **FT04.2 Cobranza** — *Criterios:* cada pago genera recibo foliado · el estado de cuenta muestra el saldo por venta. `RU-08` `CLAR-11` `CLAR-33`
 
@@ -684,12 +690,12 @@ Jerarquía **Épica → Feature → User Story**. Cada nivel lleva criterios de 
 
 *Criterios de la épica:* el contador recibe lo que necesita para facturar · el dueño ve la información de ambas sucursales sin Excel.
 
-**FT08.1 Ticket para facturar** — `RU-15` `Bloqueada-CLAR` `CLAR-29` `CLAR-30`
+**FT08.1 Ticket para facturar** — *Criterios:* toda venta que requiere factura queda marcada "por facturar" con su ticket para el contador. `RU-15` `Bloqueada-CLAR` `CLAR-29` `CLAR-30`
 
 - **US-29 Marcar venta por facturar** — Como recepcionista, quiero generar el ticket de una venta que requiere factura, para enviarlo al contador. `RS-RF-57` `T37`
   - Dado una venta, cuando el paciente pide factura, entonces se genera el ticket y la venta queda "por facturar".
 
-**FT08.2 Reportes del dueño** — `RU-16` `CLAR-31`
+**FT08.2 Reportes del dueño** — *Criterios:* el dueño consulta ventas, cobros y saldos por sucursal y en total, en un rango de fechas. `RU-16` `CLAR-31`
 
 - **US-30 Ver resumen por sucursal** — Como dueño, quiero ver ventas, cobros y saldos por sucursal y en total, para dejar el Excel concentrador. `RS-RF-58` `T04` `T23`
   - Dado un rango de fechas, cuando abro el resumen, entonces veo los totales de cada sucursal y de toda la óptica.
@@ -698,7 +704,7 @@ Jerarquía **Épica → Feature → User Story**. Cada nivel lleva criterios de 
 
 *Criterios de la épica:* nadie hace lo que su rol no permite · toda operación sensible queda en bitácora · los datos de cada óptica están aislados.
 
-**FT09.1 Usuarios y permisos** — `RU-17`
+**FT09.1 Usuarios y permisos** — *Criterios:* cada usuario tiene roles y sucursales asignados · toda acción sin permiso se rechaza · las operaciones sensibles quedan en bitácora. `RU-17`
 
 - **US-31 Administrar usuarios y roles** — Como dueño, quiero asignar roles, sucursales y permisos, para controlar quién hace qué. `RS-RF-59` `RS-RF-60` `T05` `T49` `DA-01`
   - Dado un usuario nuevo, cuando le asigno rol y sucursal, entonces sólo ve y hace lo que su rol permite en esa sucursal.
@@ -707,12 +713,15 @@ Jerarquía **Épica → Feature → User Story**. Cada nivel lleva criterios de 
   - Dado una venta cancelada, cuando consulto la bitácora, entonces veo quién la canceló, cuándo y por qué.
   - Dado un registro de bitácora, cuando cualquier usuario intenta modificarlo, entonces el sistema lo impide.
 
-**FT09.2 Plataforma para varias ópticas** — `RU-18` `RU-19` `CLAR-36` `CLAR-19`
+**FT09.2 Plataforma para varias ópticas** — *Criterios:* cada óptica nueva arranca con su dueño y datos aislados de las demás · sus pacientes de Excel se importan sin recaptura. `RU-18` `RU-19` `CLAR-36` `CLAR-19`
 
 - **US-33 Dar de alta una óptica** — Como administrador de la plataforma, quiero dar de alta una óptica con su dueño, para que empiece a usar el sistema. `RS-RF-62` `RS-RNF-03` `RS-RNF-04` `T20`
   - Dado una óptica nueva, cuando la doy de alta, entonces su dueño recibe acceso con doble factor y sólo ve los datos de su óptica.
 - **US-34 Importar pacientes desde Excel** — Como dueño, quiero importar mis pacientes desde Excel, para no recapturarlos. `RS-RF-64` `T04` `Bloqueada-CLAR`
   - Dado un archivo de Excel, cuando relaciono sus columnas con los campos del paciente, entonces el sistema importa los registros y reporta los que no pudo importar.
+- **US-37 Controlar la suscripción de cada óptica** — Como administrador de la plataforma, quiero llevar la suscripción mensual de cada óptica, para cobrar la renta del servicio. `RS-RF-63` `T20` `Bloqueada-CLAR` `CLAR-36`
+  - Dado una óptica dada de alta, cuando consulto su suscripción, entonces veo su plan, su estado y su próxima fecha de pago.
+  - Dado una suscripción vencida, cuando la óptica intenta operar, entonces el sistema aplica la regla que se defina en CLAR-36.
 
 ---
 
@@ -729,3 +738,4 @@ Jerarquía **Épica → Feature → User Story**. Cada nivel lleva criterios de 
 | La minuta lista objetivos y roles con permisos. | ✔ |
 | El interesado revisó la transcripción curada y confirmó que refleja lo que quiso decir. | ✘ Pendiente (CLAR-46): validar en la próxima entrevista, junto con las DA-01 a DA-16. Las respuestas de la sesión 3 son recordadas (M) y requieren esa confirmación. |
 | Reconciliación de dos curados independientes (A y B). | ✔ Sección 0. |
+| Cada requerimiento funcional tiene al menos una historia en el backlog. | ✔ 68/68 RS-RF cubiertos por 37 historias (US-35 a US-37 se agregaron para RS-RF-04, 28 y 63). El CSV se genera con `03_generar_backlog_azure.py`. |

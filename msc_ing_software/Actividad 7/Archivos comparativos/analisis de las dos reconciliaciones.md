@@ -66,4 +66,4 @@ Se compararon dos archivos que se presentaban como "versión C":
 | Mención de tecnologías | La especificación no presupone implementación. |
 | Su numeración de brechas 43–62 | Chocaría con las referencias de R y del backlog. |
 
-**Cifras finales:** 19 RU, 68 RS-RF, 11 RS-RNF, 56 brechas, 16 decisiones del analista, 9 épicas y 34 historias.
+**Cifras finales:** 19 RU, 68 RS-RF, 11 RS-RNF, 56 brechas, 16 decisiones del analista, 9 épicas y 37 historias (US-35 a US-37 se agregaron después, al generar el CSV, para cubrir RS-RF-04, 28 y 63).
