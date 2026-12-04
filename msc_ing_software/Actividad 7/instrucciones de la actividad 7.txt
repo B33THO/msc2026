@@ -1,0 +1,9 @@
+Crear una presentación ejecutiva (dashbords con estadísticas primero, después detalla) con los siguientes entregables:
+
+1. Entrevista
+2. Proceso de transformación de entrevista a Requerimientos
+3. Requerimientos funcionales, no funcionales, de Usuario y Sistema
+4. Proceso de creación de Tablero de Azure Boards
+5. Demo del tablero de Azure Boards
+
+Tiempo para presentación y demostración de 10 - 12 minutos

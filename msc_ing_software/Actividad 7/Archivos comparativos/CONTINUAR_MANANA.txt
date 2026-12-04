@@ -1,0 +1,46 @@
+APUNTE PARA CONTINUAR - Actividad 7 (escrito el 30 nov 2026)
+================================================================
+
+DÓNDE QUEDAMOS
+- La entrevista de la sesión 3 ya está capturada completa (T40-T68)
+  en 01_entrevista_reconstruida.md. Commit 8dbb0d0 (sin push).
+- Lo que no se respondió está en "Preguntas para la próxima entrevista"
+  (#1-#30) y en "Preguntas para el contador" (C1-C3).
+- Se mostró un EJEMPLO de requerimiento curado (módulo Caja) para
+  acordar el formato. Falta que confirmes si ese formato está bien
+  o hay que cambiar algo.
+
+FORMATO ACORDADO (ejemplo de Caja)
+Cada requerimiento pasa por 5 capas:
+  1. Evidencia: turnos de la entrevista (T51, T52, T62...) con fuente G/M.
+  2. RU (requerimiento de usuario): quién necesita qué y para qué.
+  3. RS-RF (requerimientos de sistema): verificables, cada uno con su
+     turno de origen y contrastado con el código de optibyte
+     (✅ existe / ⚠️ verificar / construido de más).
+  4. CLAR (brechas): lo pendiente, con opciones, impacto y pregunta.
+  5. Backlog de Azure Boards: Épica > Feature > User Story, con
+     criterios Dado/Cuando/Entonces y tags de trazabilidad.
+Reglas:
+  - Sin turno no hay requerimiento; si no lo dijo la óptica, es
+    "Decisión del analista" o va a CLAR.
+  - Lo pendiente va a CLAR; lo que decide el analista se marca como decisión.
+  - Los números RU/RS/CLAR del ejemplo eran ilustrativos; se asignan
+    en orden por módulo al curar.
+
+SIGUIENTE PASO
+1. Confirmar o ajustar el formato del ejemplo.
+2. Curar módulo por módulo siguiendo el procedimiento de la clase
+   del 28 nov (clase 28 nov 2026/PROCEDIMIENTO PARA CURAR ENTREVISTA - VERSION 1/).
+   Modelo de salida: ejercicio de depuración/depuracion_Requerimientos_chatgpt/
+   (05_matriz_requerimientos.md, 06_catalogo_brechas.md,
+    07_backlog_azure_boards.csv).
+3. Generar: matriz de requerimientos, catálogo de brechas y backlog CSV.
+4. Después: la presentación ejecutiva (entrevista -> requerimientos -> Azure Boards).
+
+DATOS ÚTILES
+- Código de optibyte: C:\Users\BEETHO\Documents\DEVS\React\Vite\optibyte
+  (migraciones en supabase/migrations/, p. ej. 20261016090501_cash.sql).
+- Para correr optibyte hace falta .env.local (no está en git; partir de .env.example).
+- Para listas de preguntas: una a una con opciones, nota y avance (3/15).
+
+Borrar este archivo cuando ya no haga falta.
