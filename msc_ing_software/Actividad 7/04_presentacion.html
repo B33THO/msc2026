@@ -76,6 +76,33 @@
     position: absolute; left: 36px; bottom: 22px; font-size: 15px; color: var(--text-3); z-index: 5;
     transition: opacity .6s;
   }
+  /* Navegación por diapositiva: aparece al acercar el mouse abajo o con G */
+  #nav {
+    position: absolute; left: 50%; bottom: 16px; z-index: 6;
+    display: flex; gap: 6px; padding: 8px 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
+    transition: opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  #nav.open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  #nav button {
+    position: relative; width: 34px; height: 34px; border: 0; border-radius: 9px;
+    background: var(--card-2); color: var(--text-2);
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    font-variant-numeric: tabular-nums; cursor: pointer; transition: background .2s, color .2s;
+  }
+  #nav button:hover { background: var(--line); color: var(--text); }
+  #nav button.on { background: var(--accent); color: var(--bg); }
+  #nav button::after {
+    content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 12px);
+    transform: translateX(-50%); white-space: nowrap; padding: 7px 12px; border-radius: 8px;
+    background: #0a1220; border: 1px solid var(--line); color: var(--text); font-size: 14px; font-weight: 500;
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  #nav button:hover::after { opacity: 1; }
+  #counter { cursor: pointer; }
+
   kbd {
     display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 6px;
     font-family: inherit; font-size: 13px; color: var(--text-2);
@@ -723,6 +750,22 @@
   .nx small { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--warn); font-weight: 700; }
   .nx p { font-size: 16px; margin-top: 4px; line-height: 1.4; }
   .thanks { position: absolute; right: 110px; top: 96px; font-size: 22px; color: var(--text-3); }
+
+  /* ---------- Glosario ---------- */
+  #s-gloss { padding-top: 70px; }
+  .gloss { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+  .gcol { padding: 18px 22px; border-top: 4px solid var(--ac); }
+  .gcol h4 { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--ac); margin-bottom: 8px; }
+  .gcol dl { display: grid; gap: 9px; }
+  .gcol dt { font-size: 16px; font-weight: 700; }
+  .gcol dt small { font-weight: 500; color: var(--text-3); font-size: 13.5px; margin-left: 6px; }
+  .gcol dd { font-size: 14.5px; color: var(--text-2); line-height: 1.38; margin-top: 1px; }
+  #s-abbr { padding-top: 70px; }
+  .abbrs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 26px; }
+  .abbrs dl { gap: 10px; }
+  .abbrs dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: baseline; }
+  .abbrs dt { font-size: 15px; color: var(--text); }
+  .abbrs dd { margin: 0; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -1513,8 +1556,122 @@
     </div>
   </section>
 
+  <!-- ============ 17 · GLOSARIO ============ -->
+  <section class="slide" id="s-gloss" data-steps="0">
+    <div class="kicker rise">Anexo</div>
+    <h1 class="rise">Glosario</h1>
+
+    <div class="gloss">
+      <div class="gcol card rise" style="--ac:var(--s1)">
+        <h4>Entrevista y curado</h4>
+        <dl>
+          <div><dt>Turno<small>T01–T68</small></dt><dd>Cada intervención numerada de la entrevista; es el origen al que se rastrea todo.</dd></div>
+          <div><dt>Sesión<small>S1–S3</small></dt><dd>Cada una de las tres reuniones con la óptica.</dd></div>
+          <div><dt>Curado</dt><dd>Limpiar y ordenar la entrevista hasta convertirla en requerimientos, sin inventar nada.</dd></div>
+          <div><dt>Fragmento<small>Req · Dolor · Ambig · Ctx</small></dt><dd>Clasificación de lo dicho: requerimiento, problema actual, ambigüedad o contexto.</dd></div>
+          <div><dt>Reconciliación</dt><dd>Comparar las versiones de dos agentes de IA y unirlas en una definitiva.</dd></div>
+          <div><dt>Brecha<small>CLAR</small></dt><dd>Algo que la óptica aún no define; se le pregunta en la próxima entrevista.</dd></div>
+          <div><dt>Decisión del analista<small>DA</small></dt><dd>Supuesto que toma el analista donde la óptica no dijo nada; queda pendiente de ratificar.</dd></div>
+        </dl>
+      </div>
+
+      <div class="gcol card rise" style="--ac:var(--s2)">
+        <h4>Requerimientos</h4>
+        <dl>
+          <div><dt>RU<small>Requerimiento de usuario</small></dt><dd>Qué necesita una persona del negocio y para qué, en su propio lenguaje.</dd></div>
+          <div><dt>RS-RF<small>Requerimiento funcional</small></dt><dd>Qué debe hacer el sistema; cada uno cuelga de un RU.</dd></div>
+          <div><dt>RS-RNF<small>Requerimiento no funcional</small></dt><dd>Cómo debe comportarse el sistema: seguridad, rendimiento, privacidad…</dd></div>
+          <div><dt>EARS</dt><dd>Plantilla de redacción para requerimientos sin ambigüedad: ubicuo, CUANDO… y DONDE…</dd></div>
+          <div><dt>Derivado / Propuesto</dt><dd>Derivado sale de lo que dijo la óptica; propuesto se apoya en una decisión, supuesto o norma.</dd></div>
+          <div><dt>Módulo<small>M1–M12</small></dt><dd>Agrupación de requerimientos por etapa del negocio: caja, laboratorio, inventario…</dd></div>
+          <div><dt>Matriz de trazabilidad</dt><dd>Tabla que liga cada turno con su requerimiento y su historia en el tablero.</dd></div>
+        </dl>
+      </div>
+
+      <div class="gcol card rise" style="--ac:var(--s3)">
+        <h4>Azure Boards</h4>
+        <dl>
+          <div><dt>Work item</dt><dd>Cualquier elemento del tablero: épica, feature o historia.</dd></div>
+          <div><dt>Epic › Feature › User Story<small>EP · FT · US</small></dt><dd>Jerarquía del trabajo: área grande › funcionalidad › necesidad concreta de un usuario.</dd></div>
+          <div><dt>Backlog</dt><dd>Lista ordenada de todo el trabajo pendiente del proyecto.</dd></div>
+          <div><dt>Etiqueta<small>Tag</small></dt><dd>Marca de rastreo en cada elemento: EP, RU, turno o CLAR.</dd></div>
+          <div><dt>Bloqueada-CLAR</dt><dd>Historia que no puede avanzar hasta que la óptica resuelva una brecha.</dd></div>
+          <div><dt>Refinamiento y Story Points</dt><dd>Partir historias en tareas y estimar su esfuerzo relativo antes de un sprint.</dd></div>
+          <div><dt>Sprint</dt><dd>Iteración corta de trabajo, normalmente de una a cuatro semanas.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 18 · ABREVIATURAS ============ -->
+  <section class="slide" id="s-abbr" data-steps="0">
+    <div class="kicker rise">Anexo</div>
+    <h1 class="rise">Abreviaturas</h1>
+
+    <div class="abbrs">
+      <div class="gcol card rise" style="--ac:var(--s1)">
+        <h4>Entrevista y curado</h4>
+        <dl>
+          <div><dt>T01–T68</dt><dd>Turno de la entrevista</dd></div>
+          <div><dt>S1–S3</dt><dd>Sesión con la óptica</dd></div>
+          <div><dt>F1–F5</dt><dd>Fases del curado: ingesta, filtrado, EARS, módulos y brechas</dd></div>
+          <div><dt>Req</dt><dd>Requerimiento</dd></div>
+          <div><dt>Ambig</dt><dd>Ambigüedad</dd></div>
+          <div><dt>Ctx</dt><dd>Contexto</dd></div>
+          <div><dt>CLAR</dt><dd>Clarificación: brecha que la óptica debe resolver</dd></div>
+          <div><dt>DA</dt><dd>Decisión del analista</dd></div>
+          <div><dt>Obs.</dt><dd>Observación</dd></div>
+          <div><dt>IA</dt><dd>Inteligencia artificial</dd></div>
+        </dl>
+      </div>
+
+      <div class="gcol card rise" style="--ac:var(--s2)">
+        <h4>Requerimientos</h4>
+        <dl>
+          <div><dt>RU</dt><dd>Requerimiento de usuario</dd></div>
+          <div><dt>RS</dt><dd>Requerimiento del sistema</dd></div>
+          <div><dt>RF</dt><dd>Requerimiento funcional</dd></div>
+          <div><dt>RNF</dt><dd>Requerimiento no funcional</dd></div>
+          <div><dt>RS-RF</dt><dd>Requerimiento funcional del sistema</dd></div>
+          <div><dt>RS-RNF</dt><dd>Requerimiento no funcional del sistema</dd></div>
+          <div><dt>EARS</dt><dd>Easy Approach to Requirements Syntax: sintaxis simple para requerimientos</dd></div>
+          <div><dt>M1–M12</dt><dd>Módulo del sistema</dd></div>
+          <div><dt>ID</dt><dd>Identificador</dd></div>
+          <div><dt>UML</dt><dd>Lenguaje Unificado de Modelado</dd></div>
+        </dl>
+      </div>
+
+      <div class="gcol card rise" style="--ac:var(--s3)">
+        <h4>Azure Boards</h4>
+        <dl>
+          <div><dt>EP</dt><dd>Epic (épica)</dd></div>
+          <div><dt>FT</dt><dd>Feature (funcionalidad)</dd></div>
+          <div><dt>US</dt><dd>User Story (historia de usuario)</dd></div>
+          <div><dt>CSV</dt><dd>Valores separados por comas: archivo de importación</dd></div>
+          <div><dt>UTF-8</dt><dd>Codificación de caracteres que conserva acentos y ñ</dd></div>
+        </dl>
+      </div>
+
+      <div class="gcol card rise" style="--ac:var(--warn)">
+        <h4>Óptica y normativa</h4>
+        <dl>
+          <div><dt>O.D.</dt><dd>Ojo derecho</dd></div>
+          <div><dt>O.I.</dt><dd>Ojo izquierdo</dd></div>
+          <div><dt>A.O.</dt><dd>Ambos ojos</dd></div>
+          <div><dt>ADD</dt><dd>Adición: graduación extra para ver de cerca</dd></div>
+          <div><dt>DIP</dt><dd>Distancia interpupilar</dd></div>
+          <div><dt>IVA</dt><dd>Impuesto al Valor Agregado</dd></div>
+          <div><dt>NOM-004</dt><dd>NOM-004-SSA3-2012, norma oficial del expediente clínico</dd></div>
+          <div><dt>SSA</dt><dd>Secretaría de Salud</dd></div>
+          <div><dt>LFPDPPP</dt><dd>Ley Federal de Protección de Datos Personales en Posesión de los Particulares</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <div id="tip"></div>
-  <div id="hint"><kbd>→</kbd> avanzar · <kbd>←</kbd> regresar · <kbd>F</kbd> pantalla completa</div>
+  <div id="hint"><kbd>→</kbd> avanzar · <kbd>←</kbd> regresar · <kbd>G</kbd> ir a… · <kbd>F</kbd> pantalla completa</div>
+  <nav id="nav"></nav>
   <div id="counter"></div>
   <div id="hud"><div id="progress"></div></div>
 </div>
@@ -2063,7 +2220,32 @@
     const done = slides.slice(0, cur).reduce((a, s) => a + 1 + +s.dataset.steps, 0) + step + 1;
     document.getElementById('progress').style.width = (done / total * 100) + '%';
     document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
+    navBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
   }
+
+  /* ---------- Barra de navegación ---------- */
+  const nav = document.getElementById('nav');
+  const navBtns = slides.map((s, i) => {
+    const b = document.createElement('button');
+    const k = s.querySelector('.kicker'), t = s.querySelector('h1');
+    b.textContent = i + 1;
+    b.dataset.t = (k ? k.textContent.trim() + ' · ' : '') + (t ? t.textContent.trim() : '');
+    b.addEventListener('click', () => { if (i !== cur) show(i); });
+    nav.appendChild(b);
+    return b;
+  });
+  let navPinned = false;
+  const setNav = open => {
+    if (nav.classList.toggle('open', open || navPinned)) document.getElementById('hint').style.opacity = 0;
+  };
+  stage.addEventListener('mousemove', e => {
+    const r = stage.getBoundingClientRect();
+    setNav((e.clientY - r.top) / r.height > 0.88);
+  });
+  stage.addEventListener('mouseleave', () => setNav(false));
+  document.getElementById('counter').addEventListener('click', e => {
+    e.stopPropagation(); navPinned = !navPinned; setNav(false);
+  });
 
   addEventListener('keydown', e => {
     if (dzoom.classList.contains('open')) { e.preventDefault(); dzoom.classList.remove('open'); return; }
@@ -2074,6 +2256,8 @@
       else if (e.key === 'ArrowUp') tdxMove(-1);
       return;
     }
+    if (e.key.toLowerCase() === 'g') { navPinned = !navPinned; setNav(false); return; }
+    if (e.key === 'Escape' && navPinned) { navPinned = false; setNav(false); return; }
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') show(0);
@@ -2083,7 +2267,7 @@
     }
   });
   stage.addEventListener('click', e => {
-    if (e.target.closest('.seg, .mrow, #tmx .tr, .tdx, #dview, .dzoom')) return;
+    if (e.target.closest('.seg, .mrow, #tmx .tr, .tdx, #dview, .dzoom, #nav')) return;
     const r = stage.getBoundingClientRect();
     (e.clientX - r.left) > r.width * 0.3 ? next() : prev();
   });
